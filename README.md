@@ -44,8 +44,14 @@ This dataset contains 1,599 records and 12 columns, each representing key attrib
     Date of Admission: The date the patient was admitted to the healthcare facility.
   
 
-## Preprocessing 
-It is essential to prepare the data to ensure accutate and meaningful results. 
-### Data Cleaning 
+## Data Cleaning 
+It is essential to prepare the data to ensure accurate and meaningful results. Before any charts, dashboards, or reports can be created, raw data must be carefully cleaned, structured, and validated to eliminate inconsistencies, fill in missing values, and ensure uniform formats across datasets. Without proper preparation, visualizations may misrepresent the underlying data, leading to flawed interpretations and potentially costly decisions.
 
-### Data Transformation
+### Coulumn Renaming
+Many of the 
+### Handling Missing Data
+### Removing Duplicates
+### Correcting Inaccuracies
+### Standardizing Formats
+
+
