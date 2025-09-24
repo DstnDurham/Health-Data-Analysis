@@ -8,14 +8,44 @@ Power BI complements this process by transforming cleaned data into interactive 
 This project aims to transform a messy, unstructured dataset into a clean, analyzable format and uncover meaningful trends through visual exploration. The primary goal is to demonstrate how effective data cleaning and visualization techniques can reveal insights that are otherwise hidden in raw data.
 
 ### Questions to Answer:
-* 1
-* 2
-* 3
+* Which city has the highest number of admissions?
+* Are patients with higher education levels more likely to have better health conditions?
+* Do patients with excellent health have significantly higher salaries and credit scores than those with chronic or poor health?
+* Is there a seasonal pattern in the dates of admission?
+* What is the average credit score for each health condition category?
 
 ## Analysis
 
 ### Exploratory Analysis
-This data set contains records related to 
+This dataset contains 1,599 records and 12 columns, each representing key attributes related to individual healthcare profiles. It is designed to support analysis in areas such as patient demographics, socioeconomic status, and medical history.
+
+    ID: A unique identifier assigned to each individual record.
+    
+    Name: The full name of the patient.
+    
+    Age: The patient's age.
+
+    Gender: The patient's gender (e.g., Male, Female).
+    
+    City: The city where the patient resides.
+    
+    Blood Type: The patient's blood group (e.g., A+, O−).
+    
+    Education: The highest level of education attained by the patient.
+    
+    Employment Status: Indicates whether the patient is employed, unemployed, retired, etc.
+    
+    Salary: The patient's income, usually measured annually.
+    
+    Health Condition: A summary or classification of the patient's current health status.
+    
+    Credit Score: A numerical rating of the patient's financial creditworthiness.
+    
+    Date of Admission: The date the patient was admitted to the healthcare facility.
+  
+
 ## Preprocessing 
+It is essential to prepare the data to ensure accutate and meaningful results. 
 ### Data Cleaning 
+
 ### Data Transformation
