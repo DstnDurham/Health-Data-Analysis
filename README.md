@@ -42,16 +42,83 @@ This dataset contains 1,599 records and 12 columns, each representing key attrib
     Credit Score: A numerical rating of the patient's financial creditworthiness.
     
     Date of Admission: The date the patient was admitted to the healthcare facility.
-  
+
 
 ## Data Cleaning 
 It is essential to prepare the data to ensure accurate and meaningful results. Before any charts, dashboards, or reports can be created, raw data must be carefully cleaned, structured, and validated to eliminate inconsistencies, fill in missing values, and ensure uniform formats across datasets. Without proper preparation, visualizations may misrepresent the underlying data, leading to flawed interpretations and potentially costly decisions.
 
-### Coulumn Renaming
-Many of the 
-### Handling Missing Data
+```
+DESCRIBE healthcare;
+ ```
+<img width="326" height="214" alt="image" src="https://github.com/user-attachments/assets/73f1cd4e-5567-4add-9471-424c66af4e76" />
+
+### Column Renaming
+Many of the column names include spaces, which is not suitable for SQL querying. Renaming columns with spaces improves query readability, avoids syntax issues, and ensures compatibility across tools.
+
+```
+ALTER table healthcare 
+RENAME COLUMN `Blood Type` TO Blood_Type,
+RENAME COLUMN `Employment Status` TO Employment_Status,
+RENAME COLUMN `Health Condition` TO Health_Condition,
+RENAME COLUMN `Credit Score` TO Credit_Score,
+RENAME COLUMN `Date of Admission` TO Admission_Date;
+```
+<img width="328" height="212" alt="image" src="https://github.com/user-attachments/assets/ac82f3b1-463e-41ba-b41a-1ee94530bc75" />
+
 ### Removing Duplicates
-### Correcting Inaccuracies
+The dataset began with 1,599 records. A duplicate check identified three entries with IDs 8937, 4870, and 6223. These were removed, reducing the total to 1,596 records and ensuring the dataset is clean and suitable for analysis.
+
+```
+SELECT
+    id,
+    name,
+    age,
+    gender,
+    city,
+    blood_type,
+    education,
+    employment_status,
+    salary, health_condition,
+    credit_score,
+    admission_date,
+    count(*) 
+FROM healthcare
+GROUP BY
+    id,
+    name,
+    age,
+    gender,
+    city,
+    blood_type,
+    education,
+    employment_status,
+    salary, health_condition,
+    credit_score,
+    admission_date,
+    count(*) 
+HAVING COUNT(*) > 1;
+```
+<img width="1031" height="73" alt="image" src="https://github.com/user-attachments/assets/1561ca32-94b4-494c-a9ff-3964793ed260" />
+
+```
+CREATE TABLE healthcare_clean AS
+SELECT DISTINCT * FROM healthcare;
+
+DROP TABLE healthcare;
+
+RENAME TABLE healthcare_clean TO healthcare;
+```
+#### Confirm Duplicate Removal
+```
+SELECT COUNT(*)
+FROM healthcare
+```
+<img width="105" height="49" alt="image" src="https://github.com/user-attachments/assets/7f41e2c7-4936-4e05-be59-75c2e87672a9" />
+
 ### Standardizing Formats
+
+### Handling Missing Data
+### Correcting Inaccuracies
+
 
 
