@@ -251,7 +251,7 @@ UPDATE healthcare
 
 #### Salary
 
-The Salary column was cleaned and standardized to replace inconsistant formats. This involved removing currency symbols like $, stripping out parentheses from entries such as ($50,975), and ignoring any trailing descriptors like (Hourly), (Pension), or (Unstable). There was one value relabeled from 'missing' to 'unknown'.
+The Salary column was cleaned and standardized to replace inconsistant formats. This involved removing currency symbols like $, stripping out parentheses from entries such as ($50,975), and ignoring any trailing descriptors like (Hourly), (Pension), or (Unstable). There was one value relabeled from 'missing' to 'unknown'. To support meaningful financial analysis, a new column Salary_Int was created to store cleaned salary values as integers.
 
 #### Before Cleaning
 <img width="208" height="367" alt="image" src="https://github.com/user-attachments/assets/bc167cf7-c7ea-42cb-a32e-59a170aecb84" />
@@ -263,6 +263,20 @@ SET Salary = COALESCE(REGEXP_SUBSTR(salary, '[0-9]{1,3}(,[0-9]{3})*'), 'Unknown'
 #### After Cleaning
 <img width="222" height="367" alt="image" src="https://github.com/user-attachments/assets/da1962ef-b119-41fc-80d2-eb64aeb21798" />
 
+```
+ALTER TABLE healthcare
+ADD COLUMN Salary_Int INT;
+
+UPDATE healthcare
+SET Salary_Int = CASE
+  WHEN Salary REGEXP '^[0-9]{1,3}(,[0-9]{3})*$' THEN REPLACE(Salary, ',', '')
+  WHEN Salary = 'Unknown' THEN NULL
+  ELSE NULL
+END;
+```
+#### New Column
+<img width="86" height="167" alt="image" src="https://github.com/user-attachments/assets/5977381d-5487-41cc-a7a2-87097b901098" />
+
 #### Credit Score
 The Credit Score column was cleaned by identifying and standardizing non-numeric or inconsistent entries such as "n/a", "none", and "380 (typo)". These values were replaced with a uniform label "Unknown" to eliminate ambiguity.
 
@@ -272,8 +286,25 @@ SET Credit_Score = 'Unknown'
 WHERE Credit_Score IN ('n/a','none')
 OR Credit_Score LIKE '%(typo)%';
 ```
+
 #### After Renaming
 <img width="106" height="285" alt="image" src="https://github.com/user-attachments/assets/617b45d7-9860-4718-b13d-028d4cfeaf5d" />
+
+To enable numeric analysis without losing "Unknown" entries, a new column Credit_Score_Int was added. Valid numbers were cast as integers, while non-numeric values remained untouched in the original column. This preserved data integrity and allowed accurate calculations.
+
+```
+ALTER TABLE healthcare
+ADD COLUMN Credit_Score_INT INT;
+
+UPDATE healthcare 
+SET Credit_Score_INT = CASE
+WHEN Credit_Score REGEXP '^[0-9]+$' THEN CAST(Credit_Score AS UNSIGNED)
+  ELSE NULL
+END;
+```
+#### New Column
+<img width="130" height="348" alt="image" src="https://github.com/user-attachments/assets/47190f8c-bfc2-4709-be4d-a3271f49fea7" />
+
 
 ## Conclusion
 
