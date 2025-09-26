@@ -1,4 +1,4 @@
-# Healthcare Data Cleaning and Analysis
+# Healthcare Data Cleaning
 ## Project Overview
 Messy healthcare data is a common challenge across hospitals, clinics, and insurance systems. It often includes missing values, inconsistent formats, duplicate records, and unstructured entries from various sources like patient intake forms, lab results, and billing systems. These inconsistencies can obscure critical insights and hinder decision-making. To address this, MySQL serves as a robust tool for data cleaning and transformation. Through SQL queries, healthcare datasets can be normalized, deduplicated, and structured into relational formats that support reliable analysis. Common tasks include removing null entries, standardizing date formats, and joining fragmented tables to create unified patient profiles.
 
@@ -66,7 +66,7 @@ RENAME COLUMN `Date of Admission` TO Admission_Date;
 <img width="328" height="212" alt="image" src="https://github.com/user-attachments/assets/ac82f3b1-463e-41ba-b41a-1ee94530bc75" />
 
 ### Removing Duplicates
-The dataset began with 1,599 records. A duplicate check identified three entries with IDs 8937, 4870, and 6223. These were removed, reducing the total to 1,596 records and ensuring the dataset is clean and suitable for analysis.
+The dataset began with 1,599 records. A duplicate check identified three entries with IDs 8937, 4870, and 6223. These were removed, reducing the total to 1,596 records and ensuring the dataset is clean and suitable for analysis. The Health Condition column contains a duplicate entry, where "Excellent" appears twice, once as a standard label and once with added punctuation: "Excellent (?!)". This was standardized my renaming the value to "Excellent".
 
 ```
 SELECT
@@ -114,6 +114,10 @@ FROM healthcare
 ```
 <img width="105" height="49" alt="image" src="https://github.com/user-attachments/assets/7f41e2c7-4936-4e05-be59-75c2e87672a9" />
 
+```
+UPDATE healthcare
+SET Health_Condition = 'Excellent' WHERE Health_Condition = 'Excellent (?!)';
+```
  
 ### Handling Missing Data
 This dataset contains numerous blank values that are not labled as NULL. Before manipulating any values, an initial count was performed to count the amount of blank values in each column.
@@ -151,13 +155,20 @@ SET Health_Condition = "Unknown" WHERE Health_Condition = "";
 
 ### Standardizing Formats
 
-This dataset contains a mixture of "F", "M", "Male", "Female", and "" in the gender column. The data was standardized to "F", "M", and "Unknown" for consistency.
+#### Gender
+
+The Gender column contains a mixture of "F", "M", "Male", "Female", and "" in the gender column. The data was standardized to "F", "M", and "Unknown" for reliability.
 
 ```
 UPDATE healthcare
 SET Gender = "M" WHERE Gender = "Male";
 SET Gender = "F" WHERE Gender = "Female";
 ```
+#### Confirm Renaming
+<img width="123" height="103" alt="image" src="https://github.com/user-attachments/assets/ba69f54a-4295-4b89-8a40-47829e8ccf69" />
+
+#### Admission Date
+
 This dataset included inconsistent date formats mixed with text, making it difficult to analyze temporal trends. The Admission_Date column was cleaned and converted into a standardized YYY-MM-DD format then updated to a DATE type. This involved parsing ISO dates (YYYY-MM-DD) directly, converting textual formats (e.g., Wednesday, January 31, 2024) and translating Excel-style serial numbers (e.g., “45292”) into calendar dates by calculating their offset from January 1, 1900. Excel incorrectly includes 1900-02-29 (a non-existent leap day), so we subtract 2 days to align with real-world dates.
 
 ```
@@ -188,10 +199,88 @@ SET admission_date_cleaned = CASE
   WHEN STR_TO_DATE(CAST(Admission_Date AS CHAR), '%W, %M %d, %Y') IS NOT NULL THEN STR_TO_DATE(CAST(Admission_Date AS CHAR), '%W, %M %d, %Y')
   ELSE NULL
 END;
+```
+#### Confirm New Column
+<img width="172" height="302" alt="image" src="https://github.com/user-attachments/assets/7789db29-51ae-4254-962b-a54490bc4d6d" />
+
+#### City
+The City column consists of a mixture of "Albuquerque","ALBUQUERQUE", "Albuque", "Atlanta", "Atl", "Baltimore", and "Balti". The data was standardized to "Albuquerque", "Atlanta", and "Baltimore" for consistency. 
 
 ```
+UPDATE healthcare
+SET City = 'Albuquerque' WHERE  City = 'Albuque';
+SET City = 'Atlanta' WHERE City = 'Atl';
+SET City = 'Baltimore' WHERE City = 'Balti';
+```
+```
+UPDATE healthcare
+	SET City = 
+    CONCAT(
+		UPPER(SUBSTRING(city,1,1)),
+        LOWER(SUBSTRING(city,2,LENGTH(city)))
+        )
+```
 
-### Correcting Inaccuracies
+#### Confirm Renaming
 
+<img width="117" height="100" alt="image" src="https://github.com/user-attachments/assets/b6b76aa3-f8e5-4009-8cd7-489f895c01a9" />
+
+#### Employment Status
+
+There are multiple overlaping values in the Employment Status column. To improve consistency, the fields have been standardized into broader categories. This includes grouping the like-terms Employed, Employed (Part-time), Employed (Contract), Employed (Gig Work), and Gig Worker under the unified label Employed. Similarly, Self-employed and Freelance are grouped as Self-employed, while Self-employed (Business Closed) is reclassified as Unemployed. Student, Student (Part-time), Student (Full-time), and Student (Internship) are grouped under Student. Furthermore, Retired and Retired (Early) are consolidated under a single category: Retired.
+
+```
+UPDATE healthcare
+  SET Employment_Status = CASE
+    WHEN Employment_Status IN ('Employed', 'Employed (Gig Work)', 'Employed (Part-time)', 'Employed (Contract)', 'Gig Worker') THEN 'Employed'
+    WHEN Employment_Status IN ('Self-employed', 'Freelance') THEN 'Self-employed'
+    WHEN Employment_Status = 'Self-employed (Business Closed)' THEN 'Unemployed'
+    WHEN Employment_Status = 'Unemployed' THEN 'Unemployed'
+    WHEN Employment_Status IN ('Retired', 'Retired (Early)') THEN 'Retired'
+    WHEN Employment_Status IN ('Student', 'Student (Part-time)', 'Student (Full-time)', 'Student (Internship)') THEN 'Student'
+    END;
+```
+#### Confirm Grouping
+
+<img width="145" height="141" alt="image" src="https://github.com/user-attachments/assets/db81cdfe-ef77-4f20-9e16-0763de62bb53" />
+
+
+#### Salary
+
+The Salary column was cleaned and standardized to replace inconsistant formats. This involved removing currency symbols like $, stripping out parentheses from entries such as ($50,975), and ignoring any trailing descriptors like (Hourly), (Pension), or (Unstable). There was one value relabeled from 'missing' to 'unknown'.
+
+#### Before Cleaning
+<img width="208" height="367" alt="image" src="https://github.com/user-attachments/assets/bc167cf7-c7ea-42cb-a32e-59a170aecb84" />
+
+```
+UPDATE healthcare
+SET Salary = COALESCE(REGEXP_SUBSTR(salary, '[0-9]{1,3}(,[0-9]{3})*'), 'Unknown');
+```
+#### After Cleaning
+<img width="222" height="367" alt="image" src="https://github.com/user-attachments/assets/da1962ef-b119-41fc-80d2-eb64aeb21798" />
+
+#### Credit Score
+The Credit Score column was cleaned by identifying and standardizing non-numeric or inconsistent entries such as "n/a", "none", and "380 (typo)". These values were replaced with a uniform label "Unknown" to eliminate ambiguity.
+
+```
+UPDATE healthcare
+SET Credit_Score = 'Unknown'
+WHERE Credit_Score IN ('n/a','none')
+OR Credit_Score LIKE '%(typo)%';
+```
+#### After Renaming
+<img width="106" height="285" alt="image" src="https://github.com/user-attachments/assets/617b45d7-9860-4718-b13d-028d4cfeaf5d" />
+
+## Conclusion
+
+This project successfully transformed a messy, inconsistent healthcare dataset into a clean, structured format ready for analysis and visualization. Through meticulous data cleaning in MySQL, critical issuses were addressed, suched as:
+
+- Column Renaming: Improved query compatibility by replacing spaces with underscores.
+- Duplicate Removal: Eliminated redundant records and standardized inconsistent labels.
+- Missing Data Handling: Identified and replaced blank entries with uniform placeholders like "Unknown".
+- Format Standardization: Unified gender, city names, employment statuses, salary formats, and credit score entries.
+- Date Normalization: Converted varied date formats—including text and Excel serials—into a consistent YYYY-MM-DD format for reliable time-based analysis.
+
+These transformations lay the groundwork for insightful visualizations in Power BI, enabling exploration of key questions around patient demographics, health outcomes, and financial indicators. By combining robust SQL-based data wrangling with dynamic dashboarding, the project demonstrates how healthcare organizations can unlock hidden insights and drive smarter decision-making from chaotic data.
 
 
