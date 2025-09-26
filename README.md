@@ -157,9 +157,9 @@ SET Education = "Unknown" WHERE Education = "";
 SET Health_Condition = "Unknown" WHERE Health_Condition = "";
 ```
 
-### Standardizing Formats
+## Standardizing Formats
 
-#### Gender
+### Gender
 
 The Gender column contains a mixture of "F", "M", "Male", "Female", and "" in the gender column. The data was standardized to "F", "M", and "Unknown" for reliability.
 
@@ -171,7 +171,7 @@ SET Gender = "F" WHERE Gender = "Female";
 #### Confirm Renaming
 <img width="123" height="103" alt="image" src="https://github.com/user-attachments/assets/ba69f54a-4295-4b89-8a40-47829e8ccf69" />
 
-#### Admission Date
+### Admission Date
 
 This dataset included inconsistent date formats mixed with text, making it difficult to analyze temporal trends. The Admission_Date column was cleaned and converted into a standardized YYY-MM-DD format then updated to a DATE type. This involved parsing ISO dates (YYYY-MM-DD) directly, converting textual formats (e.g., Wednesday, January 31, 2024) and translating Excel-style serial numbers (e.g., “45292”) into calendar dates by calculating their offset from January 1, 1900. Excel incorrectly includes 1900-02-29 (a non-existent leap day), so we subtract 2 days to align with real-world dates.
 
@@ -207,7 +207,7 @@ END;
 #### Confirm New Column
 <img width="172" height="302" alt="image" src="https://github.com/user-attachments/assets/7789db29-51ae-4254-962b-a54490bc4d6d" />
 
-#### City
+### City
 The City column consists of a mixture of "Albuquerque","ALBUQUERQUE", "Albuque", "Atlanta", "Atl", "Baltimore", and "Balti". The data was standardized to "Albuquerque", "Atlanta", and "Baltimore" for consistency. 
 
 ```
@@ -247,7 +247,7 @@ END;
 #### Confirm Renaming
 <img width="97" height="162" alt="image" src="https://github.com/user-attachments/assets/95e3c358-869f-4c10-9b5e-68f9705e97f0" />
 
-#### Employment Status
+### Employment Status
 
 There are multiple overlaping values in the Employment Status column. To improve consistency, the fields have been standardized into broader categories. This includes grouping the like-terms Employed, Employed (Part-time), Employed (Contract), Employed (Gig Work), and Gig Worker under the unified label Employed. Similarly, Self-employed and Freelance are grouped as Self-employed, while Self-employed (Business Closed) is reclassified as Unemployed. Student, Student (Part-time), Student (Full-time), and Student (Internship) are grouped under Student. Furthermore, Retired and Retired (Early) are consolidated under a single category: Retired.
 
@@ -267,7 +267,7 @@ UPDATE healthcare
 <img width="145" height="141" alt="image" src="https://github.com/user-attachments/assets/db81cdfe-ef77-4f20-9e16-0763de62bb53" />
 
 
-#### Salary
+### Salary
 
 The Salary column was cleaned and standardized to replace inconsistant formats. This involved removing currency symbols like $, stripping out parentheses from entries such as ($50,975), and ignoring any trailing descriptors like (Hourly), (Pension), or (Unstable). There was one value relabeled from 'missing' to 'unknown'. To support meaningful financial analysis, a new column Salary_Int was created to store cleaned salary values as integers.
 
@@ -295,7 +295,7 @@ END;
 #### New Column
 <img width="86" height="167" alt="image" src="https://github.com/user-attachments/assets/5977381d-5487-41cc-a7a2-87097b901098" />
 
-#### Credit Score
+### Credit Score
 The Credit Score column was cleaned by identifying and standardizing non-numeric or inconsistent entries such as "n/a", "none", and "380 (typo)". These values were replaced with a uniform label "Unknown" to eliminate ambiguity.
 
 ```
