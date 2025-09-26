@@ -229,6 +229,24 @@ UPDATE healthcare
 
 <img width="117" height="100" alt="image" src="https://github.com/user-attachments/assets/b6b76aa3-f8e5-4009-8cd7-489f895c01a9" />
 
+### Education
+To ensure consistency and improve the quality of analysis, the Education column was cleaned by standardizing similar or entries into unified categories. "Bachelor" and "Bachelor's" were consolidated into a single "Bachelor" label, while "High School (GED)" was simplified to "High School". "Associate," "Master," and "PhD" were preserved without change and "Unknown" was retained as a valid category for missing or ambiguous data.
+
+```
+UPDATE healthcare
+SET Education = CASE
+    WHEN Education IN ('Bachelor', 'Bachelor\'s') THEN 'Bachelor'
+    WHEN Education = 'Master\'s' THEN 'Master'
+    WHEN Education = 'High School (GED)' THEN 'High School'
+    WHEN Education = 'PhD' THEN 'PhD'
+    WHEN Education = 'Associate' THEN 'Associate'
+    WHEN Education = 'Unknown' THEN 'Unknown'
+    ELSE Education
+END;
+```
+#### Confirm Renaming
+<img width="97" height="162" alt="image" src="https://github.com/user-attachments/assets/95e3c358-869f-4c10-9b5e-68f9705e97f0" />
+
 #### Employment Status
 
 There are multiple overlaping values in the Employment Status column. To improve consistency, the fields have been standardized into broader categories. This includes grouping the like-terms Employed, Employed (Part-time), Employed (Contract), Employed (Gig Work), and Gig Worker under the unified label Employed. Similarly, Self-employed and Freelance are grouped as Self-employed, while Self-employed (Business Closed) is reclassified as Unemployed. Student, Student (Part-time), Student (Full-time), and Student (Internship) are grouped under Student. Furthermore, Retired and Retired (Early) are consolidated under a single category: Retired.
