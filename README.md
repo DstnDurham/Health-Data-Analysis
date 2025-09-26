@@ -94,8 +94,7 @@ GROUP BY
     employment_status,
     salary, health_condition,
     credit_score,
-    admission_date,
-    count(*) 
+    admission_date 
 HAVING COUNT(*) > 1;
 ```
 <img width="1031" height="73" alt="image" src="https://github.com/user-attachments/assets/1561ca32-94b4-494c-a9ff-3964793ed260" />
@@ -115,9 +114,83 @@ FROM healthcare
 ```
 <img width="105" height="49" alt="image" src="https://github.com/user-attachments/assets/7f41e2c7-4936-4e05-be59-75c2e87672a9" />
 
+ 
+### Handling Missing Data
+This dataset contains numerous blank values that are not labled as NULL. Before manipulating any values, an initial count was performed to count the amount of blank values in each column.
+```
+SELECT SUM(CASE WHEN ID  = '' THEN 1 ELSE 0 END) AS ID_NULLS,
+ SUM(CASE WHEN Name  = '' THEN 1 ELSE 0 END) AS Name_NULLS,
+ SUM(CASE WHEN Age  = '' THEN 1 ELSE 0 END) AS Age_NULLS,
+ SUM(CASE WHEN Gender  = '' THEN 1 ELSE 0 END) AS Gender_NULLS,
+ SUM(CASE WHEN City  = '' THEN 1 ELSE 0 END) AS City_NULLS,
+ SUM(CASE WHEN Blood_Type  = '' THEN 1 ELSE 0 END) AS Blood_NULLS,
+ SUM(CASE WHEN Education  = '' THEN 1 ELSE 0 END) AS Education_NULLS,
+ SUM(CASE WHEN Employment_Status  = '' THEN 1 ELSE 0 END) AS Employment_NULLS,
+ SUM(CASE WHEN Salary  = '' THEN 1 ELSE 0 END) AS Salary_NULLS,
+ SUM(CASE WHEN Health_Condition  = '' THEN 1 ELSE 0 END) AS Health_NULLS,
+ SUM(CASE WHEN Credit_Score  = '' THEN 1 ELSE 0 END) AS Credit_NULLS,
+ SUM(CASE WHEN Admission_Date = '' THEN 1 ELSE 0 END) AS Date_Nulls
+ FROM Healthcare 
+```
+#### Blank Counts
+- Gender: 1,567
+- Blood Type: 8
+- Education: 209
+- Health_Condition: 43
+<img width="1242" height="67" alt="image" src="https://github.com/user-attachments/assets/d50f6a4f-b1ca-43e6-bd65-3bd03272a73b" />
+
+These blank values were subsequently standardized and renamed to "Unknown" for consistency.
+
+```
+UPDATE healthcare
+SET Gender = "Unknown" WHERE Gender = "";
+SET Blood_Type = "Unknown" WHERE Blood_Type = "";
+SET Education = "Unknown" WHERE Education = "";
+SET Health_Condition = "Unknown" WHERE Health_Condition = "";
+```
+
 ### Standardizing Formats
 
-### Handling Missing Data
+This dataset contains a mixture of "F", "M", "Male", "Female", and "" in the gender column. The data was standardized to "F", "M", and "Unknown" for consistency.
+
+```
+UPDATE healthcare
+SET Gender = "M" WHERE Gender = "Male";
+SET Gender = "F" WHERE Gender = "Female";
+```
+This dataset included inconsistent date formats mixed with text, making it difficult to analyze temporal trends. The Admission_Date column was cleaned and converted into a standardized YYY-MM-DD format then updated to a DATE type. This involved parsing ISO dates (YYYY-MM-DD) directly, converting textual formats (e.g., Wednesday, January 31, 2024) and translating Excel-style serial numbers (e.g., “45292”) into calendar dates by calculating their offset from January 1, 1900. Excel incorrectly includes 1900-02-29 (a non-existent leap day), so we subtract 2 days to align with real-world dates.
+
+```
+SELECT
+  Admission_Date,
+  CASE
+    WHEN STR_TO_DATE(Admission_Date, '%Y-%m-%d') IS NOT NULL THEN STR_TO_DATE(Admission_Date, '%Y-%m-%d')
+    WHEN STR_TO_DATE(Admission_Date, '%W, %M %e, %Y') IS NOT NULL THEN STR_TO_DATE(Admission_Date, '%W, %M %e, %Y')
+    WHEN STR_TO_DATE(Admission_Date, '%W, %M %d, %Y') IS NOT NULL THEN STR_TO_DATE(Admission_Date, '%W, %M %d, %Y')
+    WHEN Admission_Date REGEXP '^[0-9]+$' THEN DATE_ADD('1900-01-01', INTERVAL CAST(Admission_Date AS UNSIGNED) - 2 DAY)
+    ELSE NULL
+  END AS parsed_date
+FROM healthcare;
+```
+<img width="321" height="442" alt="image" src="https://github.com/user-attachments/assets/67fa5421-ebac-4b03-9500-917a9b49c190" />
+
+To standardize these for analysis, a new column Admission_Date_Cleaned was created and updated. The update used CAST to ensure all values were treated as strings before parsing, which prevented errors when encountering native DATE types.
+```
+ALTER TABLE healthcare
+ADD COLUMN Admission_Date_Cleaned DATE;
+```
+```
+UPDATE healthcare
+SET admission_date_cleaned = CASE
+  WHEN Admission_Date REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' THEN CAST(Admission_Date AS DATE)
+  WHEN Admission_Date REGEXP '^[0-9]+$' THEN DATE_ADD('1900-01-01', INTERVAL CAST(Admission_Date AS UNSIGNED) - 2 DAY)
+  WHEN STR_TO_DATE(CAST(Admission_Date AS CHAR), '%W, %M %e, %Y') IS NOT NULL THEN STR_TO_DATE(CAST(Admission_Date AS CHAR), '%W, %M %e, %Y')
+  WHEN STR_TO_DATE(CAST(Admission_Date AS CHAR), '%W, %M %d, %Y') IS NOT NULL THEN STR_TO_DATE(CAST(Admission_Date AS CHAR), '%W, %M %d, %Y')
+  ELSE NULL
+END;
+
+```
+
 ### Correcting Inaccuracies
 
 
