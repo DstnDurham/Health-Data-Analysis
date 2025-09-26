@@ -1,4 +1,4 @@
-# Healthcare Data Cleaning
+# Healthcare Data Cleaning and Analysis
 ## Project Overview
 Messy healthcare data is a common challenge across hospitals, clinics, and insurance systems. It often includes missing values, inconsistent formats, duplicate records, and unstructured entries from various sources like patient intake forms, lab results, and billing systems. These inconsistencies can obscure critical insights and hinder decision-making. To address this, MySQL serves as a robust tool for data cleaning and transformation. Through SQL queries, healthcare datasets can be normalized, deduplicated, and structured into relational formats that support reliable analysis. Common tasks include removing null entries, standardizing date formats, and joining fragmented tables to create unified patient profiles.
 
