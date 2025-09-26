@@ -7,12 +7,17 @@ Power BI complements this process by transforming cleaned data into interactive 
 ## Objective
 This project aims to transform a messy, unstructured dataset into a clean, analyzable format and uncover meaningful trends through visual exploration. The primary goal is to demonstrate how effective data cleaning and visualization techniques can reveal insights that are otherwise hidden in raw data.
 
+This dataset can be found [here](https://drive.google.com/drive/folders/1aoBtgRRWoZGvuhF5G7UVUpYV0nRrMhIG)
+
 ### Questions to Answer:
 * Which city has the highest number of admissions?
 * Are patients with higher education levels more likely to have better health conditions?
 * Do patients with excellent health have significantly higher salaries and credit scores than those with chronic or poor health?
 * Is there a seasonal pattern in the dates of admission?
 * What is the average credit score for each health condition category?
+
+An interactive Power BI dashboard can be downloaded [here](https://app.powerbi.com/links/NGLpX0I8CA?ctid=704ce3d6-a4bf-4e09-8516-d52840c9f7a9&pbi_source=linkShare)
+<img width="1955" height="1130" alt="image" src="https://github.com/user-attachments/assets/1069d217-6b7c-4396-b546-3b6a1cb1789f" />
 
 ## Analysis
 
@@ -334,6 +339,32 @@ This project successfully transformed a messy, inconsistent healthcare dataset i
 - Format Standardization: Unified gender, city names, employment statuses, salary formats, and credit score entries.
 - Date Normalization: Converted varied date formats—including text and Excel serials—into a consistent YYYY-MM-DD format for reliable time-based analysis.
 
-These transformations lay the groundwork for insightful visualizations in Power BI, enabling exploration of key questions around patient demographics, health outcomes, and financial indicators. By combining robust SQL-based data wrangling with dynamic dashboarding, the project demonstrates how healthcare organizations can unlock hidden insights and drive smarter decision-making from chaotic data.
+These transformations laid the groundwork for insightful visualizations in Power BI, enabling exploration of key questions around patient demographics, health outcomes, and financial indicators. By combining robust SQL-based data wrangling with dynamic dashboarding, the project demonstrates how healthcare organizations can unlock hidden insights and drive smarter decision-making from chaotic data.
 
+# Executive Summary: Healthcare Insights Dashboard (2019–2024)
+This dashboard provides a multi-dimensional view of healthcare trends across three U.S. cities: Atlanta, Albuquerque, and Baltimore, spanning the years 2019 to 2024. It integrates socioeconomic and health-related metrics to support data-driven decision-making in healthcare policy and planning.
+
+## Key Highlights
+- Average Salary: The reported average salary is $44K, offering context for economic conditions that may influence healthcare access and outcomes.
+- Average Credit Score: A relatively healthy average score of 681.33 suggests moderate financial stability among the population sampled.
+  
+- Hospital Admissions by City:
+  - Atlanta leads with 35% of admissions (101.1% relative index).
+  - Baltimore and Albuquerque follow closely with 33% and 32%, respectively.
+ 
+- Health Condition by Age Group:
+	- Younger age groups (0–25, 26–35) show higher counts in “Excellent” and “Good” health.
+	- Older groups (56–65, 65+) show increased prevalence of “Average” and “Poor” health conditions.
+
+- Health Condition by City:
+  	- All three cities show a mix of health conditions, with Atlanta slightly outperforming in “Excellent” health metrics.
+  	  
+- Filters Available:
+  	- Users can refine insights by Year (2019 - 2024), Health Condition (Average, Excellent, Good, Poor) and Education Level, allowing for targeted analysis.
+
+	  
+## Implications
+- Age-Specific Interventions: Tailored programs for older populations could mitigate the rise in poor health conditions.
+- Socioeconomic Correlation: The interplay between salary, credit score, and health outcomes suggests a need for integrated health and financial wellness strategies.
+- Resource Allocation: Cities with higher hospital admission rates and poorer health outcomes may benefit from increased healthcare funding and preventive care initiatives.
 
