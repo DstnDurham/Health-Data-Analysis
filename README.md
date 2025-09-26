@@ -50,7 +50,8 @@ It is essential to prepare the data to ensure accurate and meaningful results. B
 ```
 DESCRIBE healthcare;
  ```
-<img width="326" height="214" alt="image" src="https://github.com/user-attachments/assets/73f1cd4e-5567-4add-9471-424c66af4e76" />
+
+<img width="427" height="291" alt="image" src="https://github.com/user-attachments/assets/f2b24884-8abb-408c-95ad-8ae829f65323" />
 
 ### Column Renaming
 Many of the column names include spaces, which is not suitable for SQL querying. Renaming columns with spaces improves query readability, avoids syntax issues, and ensures compatibility across tools.
@@ -63,7 +64,8 @@ RENAME COLUMN `Health Condition` TO Health_Condition,
 RENAME COLUMN `Credit Score` TO Credit_Score,
 RENAME COLUMN `Date of Admission` TO Admission_Date;
 ```
-<img width="328" height="212" alt="image" src="https://github.com/user-attachments/assets/ac82f3b1-463e-41ba-b41a-1ee94530bc75" />
+<img width="433" height="287" alt="image" src="https://github.com/user-attachments/assets/33d73422-ff92-4df9-b9bc-c4f28361e1ad" />
+
 
 ### Removing Duplicates
 The dataset began with 1,599 records. A duplicate check identified three entries with IDs 8937, 4870, and 6223. These were removed, reducing the total to 1,596 records and ensuring the dataset is clean and suitable for analysis. The Health Condition column contains a duplicate entry, where "Excellent" appears twice, once as a standard label and once with added punctuation: "Excellent (?!)". This was standardized my renaming the value to "Excellent".
@@ -97,7 +99,8 @@ GROUP BY
     admission_date 
 HAVING COUNT(*) > 1;
 ```
-<img width="1031" height="73" alt="image" src="https://github.com/user-attachments/assets/1561ca32-94b4-494c-a9ff-3964793ed260" />
+<img width="1351" height="102" alt="image" src="https://github.com/user-attachments/assets/6edf8eb7-4abb-4cb0-be4f-66bbb12a60c3" />
+
 
 ```
 CREATE TABLE healthcare_clean AS
@@ -110,9 +113,10 @@ RENAME TABLE healthcare_clean TO healthcare;
 #### Confirm Duplicate Removal
 ```
 SELECT COUNT(*)
-FROM healthcare
+FROM healthcare;
 ```
-<img width="105" height="49" alt="image" src="https://github.com/user-attachments/assets/7f41e2c7-4936-4e05-be59-75c2e87672a9" />
+<img width="85" height="58" alt="image" src="https://github.com/user-attachments/assets/d067d417-5d18-4523-9e5c-28559e1b6002" />
+
 
 ```
 UPDATE healthcare
