@@ -13,7 +13,6 @@ This dataset can be found [here](https://drive.google.com/drive/folders/1aoBtgRR
 * Which city has the highest number of admissions?
 * Are patients with higher education levels more likely to have better health conditions?
 * Do patients with excellent health have significantly higher salaries and credit scores than those with chronic or poor health?
-* Is there a seasonal pattern in the dates of admission?
 * What is the average credit score for each health condition category?
 
 An interactive Power BI dashboard can be downloaded [here](https://app.powerbi.com/links/NGLpX0I8CA?ctid=704ce3d6-a4bf-4e09-8516-d52840c9f7a9&pbi_source=linkShare)
