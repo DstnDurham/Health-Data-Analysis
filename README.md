@@ -330,13 +330,13 @@ END;
 
 ## Conclusion
 
-This project successfully transformed a messy, inconsistent healthcare dataset into a clean, structured format ready for analysis and visualization. Through meticulous data cleaning in MySQL, critical issuses were addressed, suched as:
+This project successfully transformed a messy, inconsistent healthcare dataset into a clean, structured format ready for analysis and visualization. Through meticulous data cleaning in MySQL, critical issuses were addressed, such as:
 
 - Column Renaming: Improved query compatibility by replacing spaces with underscores.
 - Duplicate Removal: Eliminated redundant records and standardized inconsistent labels.
 - Missing Data Handling: Identified and replaced blank entries with uniform placeholders like "Unknown".
 - Format Standardization: Unified gender, city names, employment statuses, salary formats, and credit score entries.
-- Date Normalization: Converted varied date formats—including text and Excel serials—into a consistent YYYY-MM-DD format for reliable time-based analysis.
+- Date Normalization: Converted varied date formats, including text and Excel serials, into a consistent YYYY-MM-DD format for time-based analysis.
 
 These transformations laid the groundwork for insightful visualizations in Power BI, enabling exploration of key questions around patient demographics, health outcomes, and financial indicators. By combining robust SQL-based data wrangling with dynamic dashboarding, the project demonstrates how healthcare organizations can unlock hidden insights and drive smarter decision-making from chaotic data.
 
